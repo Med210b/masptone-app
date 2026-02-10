@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapstone Holiday Homes Rental L.L.C</title>
+
+    <link rel="manifest" href="/masptone-app/manifest.json">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="apple-touch-icon" href="/masptone-app/icon-192.png">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((reg) => console.log('Service Worker registered', reg))
+            .catch((err) => console.log('Service Worker failed', err));
+        });
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            screens: {
+              'print': {'raw': 'print'},
+            },
+            colors: {
+              gold: {
+                400: '#EEDC82', // Lighter gold
+                500: '#D4AF37', // The specific metallic gold from the logo
+                600: '#B8860B', // Darker goldenrod
+                700: '#8B6508', // Deep gold
+              },
+              slate: {
+                850: '#1e293b', // Custom dark blue
+                900: '#0f172a',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @media print {
+        @page { 
+            size: A4; 
+            margin: 10mm 15mm; 
+        }
+        body { 
+            -webkit-print-color-adjust: exact !important; 
+            print-color-adjust: exact !important; 
+            background-color: white !important; 
+            color: black !important;
+            font-size: 12pt;
+        }
+        /* Scale down slightly to fit width comfortably */
+        #root {
+            zoom: 0.85; 
+        }
+        .no-print { display: none !important; }
+        
+        /* Ensure shadows don't create print artifacts */
+        * {
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+        
+        /* Ensure links don't show URLs */
+        a[href]:after {
+            content: none !important;
+        }
+        
+        ::-webkit-scrollbar { display: none; }
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/masptone-app/assets/index-VCi9utMg.js"></script>
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+</body>
+</html>
